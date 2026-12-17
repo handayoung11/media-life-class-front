@@ -259,7 +259,7 @@ function FeedCard({
           </div>
           <div className="text-center">
             <span className="font-display text-base font-semibold text-sage-800">
-              총 {Math.round(total / 60)}시간 {total % 60}분
+              총 {Math.floor(total / 60)}시간 {total % 60}분
             </span>
           </div>
         </div>
