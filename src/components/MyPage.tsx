@@ -109,7 +109,7 @@ export function MyPage({ onLogout }: MyPageProps) {
   const removePhoto = async () => {
     try {
       setSavingPhoto(true);
-      await api.patch('/user/me', { profile: null });
+      await api.patch('/user/me', { removeProfile: true });
       await refreshUser();
     } catch {
       setError('사진 제거에 실패했습니다.');

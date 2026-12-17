@@ -32,7 +32,12 @@ export function UserProvider({ children }: { children: ReactNode }) {
     try {
       setLoading(true);
       const res = await api.get<UserInfo>('/user/me');
-      setUser(res.data);
+      setUser({
+        ...res.data,
+        profile: res.data.profile 
+          ? `${res.data.profile}?t=${Date.now()}` 
+          : null,
+      });
     } catch {
       setUser(null);
     } finally {
