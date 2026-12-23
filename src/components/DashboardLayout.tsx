@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { TabBar, TabKey } from '@/components/TabBar';
 import { DashboardHome } from '@/components/DashboardHome';
@@ -13,34 +13,15 @@ const GUEST_ALLOWED: TabKey = 'club';
 
 export function DashboardLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const loggedIn = isLoggedIn();
   const { clear: clearUser } = useUser();
-
-  const [tab, setTab] = useState<TabKey>(() => {
-    const param = searchParams.get('tab') as TabKey | null;
-    if (!loggedIn && param !== GUEST_ALLOWED) return GUEST_ALLOWED;
-    return param ?? 'home';
-  });
+  const navigate = useNavigate();
+  
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [pendingTab, setPendingTab] = useState<TabKey | null>(null);
-  const navigate = useNavigate();
 
   const isGuest = !isLoggedIn();
-
-  useEffect(() => {
-    if (isGuest && tab !== GUEST_ALLOWED) {
-      setTab(GUEST_ALLOWED);
-    }
-  }, [isGuest, tab]);
-
-  useEffect(() => {
-    const param = searchParams.get('tab') as TabKey | null;
-    if (param && param !== tab) {
-      if (!isGuest || param === GUEST_ALLOWED) {
-        setTab(param);
-      }
-    }
-  }, [searchParams, isGuest, tab]);
+  const rawTab = (searchParams.get('tab') as TabKey | null) ?? 'home';
+  const tab: TabKey = isGuest && rawTab !== GUEST_ALLOWED ? GUEST_ALLOWED : rawTab;
 
   const handleTabChange = (next: TabKey) => {
     if (isGuest && next !== GUEST_ALLOWED) {
@@ -48,7 +29,7 @@ export function DashboardLayout() {
       setShowLoginModal(true);
       return;
     }
-    setTab(next);
+    if (next === tab) return; 
     setSearchParams({ tab: next }, { replace: true });
   };
 
