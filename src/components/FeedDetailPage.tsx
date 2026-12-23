@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, BookOpen, Dumbbell, Heart, ImageOff, Smartphone } from 'lucide-react';
-import { DonutChart } from './DonutChart';
+import { CategoryBarChart } from './CategoryBarChart';
 import { api } from '@/lib/api';
 import { CATEGORY_META, FeedDetail, timeAgo } from '@/lib/types';
 import { profileImageUrl } from '@/lib/user-context';
@@ -95,12 +95,6 @@ function DetailContent({ detail }: { detail: FeedDetail }) {
   const total = detail.mediaMin + detail.exerMin + detail.studyMin;
   const photoUrl = profileImageUrl(detail.mediaPic);
 
-  const slices = [
-    { label: '미디어', value: detail.mediaMin, color: CATEGORY_META.media.color },
-    { label: '운동', value: detail.exerMin, color: CATEGORY_META.exercise.color },
-    { label: '공부', value: detail.studyMin, color: CATEGORY_META.study.color },
-  ];
-
   const categories = [
     {
       key: 'media',
@@ -169,7 +163,7 @@ function DetailContent({ detail }: { detail: FeedDetail }) {
       </section>
 
       <section className="card p-5 flex flex-col items-center gap-4">
-        <DonutChart slices={slices} size={160} thickness={18} animate />
+        <CategoryBarChart mediaMin={detail.mediaMin} exerMin={detail.exerMin} studyMin={detail.studyMin} />
         <span className="font-display text-base font-semibold text-sage-800">
           총 {Math.floor(total / 60)}시간 {total % 60}분
         </span>
