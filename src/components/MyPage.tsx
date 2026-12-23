@@ -40,10 +40,11 @@ export function MyPage({ onLogout }: MyPageProps) {
   };
 
   useEffect(() => {
-    fetchData();
+    refreshUser();
   }, []);
 
   useEffect(() => {
+    fetchData();
     if (user) setNickname(user.nickname);
   }, [user]);
 
