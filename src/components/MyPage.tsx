@@ -12,8 +12,7 @@ interface MyPageProps {
 }
 
 export function MyPage({ onLogout }: MyPageProps) {
-  const { user, refresh: refreshUser } = useUser();
-  const [loading, setLoading] = useState(true);
+  const { user, loading, refresh: refreshUser } = useUser();
   const [error, setError] = useState<string | null>(null);
 
   const [editingGoal, setEditingGoal] = useState(false);
@@ -30,7 +29,6 @@ export function MyPage({ onLogout }: MyPageProps) {
 
   const fetchData = async () => {
     try {
-      setLoading(true);
       const goal = user?.mediaGoal ?? 60;
       setGoalH(String(Math.floor(goal / 60)));
       setGoalM(String(goal % 60));
@@ -38,8 +36,6 @@ export function MyPage({ onLogout }: MyPageProps) {
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : '내 정보를 불러오지 못했습니다.');
-    } finally {
-      setLoading(false);
     }
   };
 
