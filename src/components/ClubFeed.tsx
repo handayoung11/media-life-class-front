@@ -248,7 +248,7 @@ function FeedCard({
         <div className="rounded-2xl bg-gradient-to-br from-sage-50 to-cream-100 p-4 flex flex-col items-center gap-3.5">
           <CategoryBarChart mediaMin={post.mediaMin} exerMin={post.exerMin} studyMin={post.studyMin} />
           <span className="font-display text-base font-semibold text-sage-800">
-            총 {Math.round(total / 60)}시간 {total % 60}분
+            총 {Math.floor(total / 60)}시간 {total % 60}분
           </span>
         </div>
       </div>
