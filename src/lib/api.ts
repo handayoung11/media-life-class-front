@@ -1,6 +1,6 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-const BASE_URL = 'http://localhost:8080';
+const BASE_URL = 'https://port-0-media-life-class-back-mxrhio1z4f33bec3.sel3.cloudtype.app';
 
 export const api = axios.create({
   baseURL: BASE_URL,
