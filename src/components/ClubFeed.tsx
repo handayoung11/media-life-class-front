@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { Heart, Send, MoreHorizontal, AlertCircle, LogIn, Loader2, ChevronRight } from 'lucide-react';
-import { DonutChart } from './DonutChart';
+import { CategoryBarChart } from './CategoryBarChart';
 import { api, isLoggedIn } from '@/lib/api';
-import { FeedPost, CATEGORY_META, Comment, FeedPage, timeAgo } from '@/lib/types';
+import { FeedPost, Comment, FeedPage, timeAgo } from '@/lib/types';
 import { profileImageUrl } from '@/lib/user-context';
 
 export function ClubFeed() {
@@ -211,11 +211,6 @@ function FeedCard({
   onComment: (text: string) => void;
 }) {
   const [draft, setDraft] = useState('');
-  const slices = [
-    { label: '미디어', value: post.mediaMin, color: CATEGORY_META.media.color },
-    { label: '운동', value: post.exerMin, color: CATEGORY_META.exercise.color },
-    { label: '공부', value: post.studyMin, color: CATEGORY_META.study.color },
-  ];
   const total = post.mediaMin + post.exerMin + post.studyMin;
 
   const submit = (e: React.FormEvent) => {
@@ -250,18 +245,11 @@ function FeedCard({
       </div>
 
       <div className="px-3 pb-3">
-        <div className="rounded-2xl bg-gradient-to-br from-sage-50 to-cream-100 p-4 flex flex-col items-center gap-3">
-          <DonutChart slices={slices} size={150} thickness={18} animate={false} />
-          <div className="flex gap-3 text-[11px]">
-            <Stat label="미디어" value={`${post.mediaMin}m`} color={CATEGORY_META.media.color} />
-            <Stat label="운동" value={`${post.exerMin}m`} color={CATEGORY_META.exercise.color} />
-            <Stat label="공부" value={`${post.studyMin}m`} color={CATEGORY_META.study.color} />
-          </div>
-          <div className="text-center">
-            <span className="font-display text-base font-semibold text-sage-800">
-              총 {Math.floor(total / 60)}시간 {total % 60}분
-            </span>
-          </div>
+        <div className="rounded-2xl bg-gradient-to-br from-sage-50 to-cream-100 p-4 flex flex-col items-center gap-3.5">
+          <CategoryBarChart mediaMin={post.mediaMin} exerMin={post.exerMin} studyMin={post.studyMin} />
+          <span className="font-display text-base font-semibold text-sage-800">
+            총 {Math.floor(total / 60)}시간 {total % 60}분
+          </span>
         </div>
       </div>
 
@@ -324,15 +312,6 @@ function FeedCard({
         </form>
       </div> */}
     </article>
-  );
-}
-
-function Stat({ label, value, color }: { label: string; value: string; color: string }) {
-  return (
-    <span className="flex items-center gap-1 text-sage-500">
-      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-      {label} {value}
-    </span>
   );
 }
 
